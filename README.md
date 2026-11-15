@@ -1,13 +1,7 @@
-# ToggleMaster - Tech Challenge FIAP Fase 4
+# ToggleMaster | Tech Challenge FIAP Fase 4
 
-Evolucao da Fase 3 com OpenTelemetry, Prometheus, Loki, Grafana, Datadog,
-PagerDuty, Discord e self-healing restrito.
+O projeto instrumenta cinco microsserviços com OpenTelemetry. Prometheus e Grafana apresentam métricas, Loki centraliza logs e Datadog registra traces distribuídos. O Grafana encaminha alertas ao PagerDuty, ao Discord e a um webhook autenticado de recuperação.
 
-Estado: implementacao local em validacao; ambiente AWS da Fase 3 ausente.
-Nenhuma implantacao, conta comercial ou recurso pago foi criado nesta etapa.
+A validação no EKS confirmou a sincronização das aplicações no Argo CD, uma avaliação HTTP 200, o evento no DynamoDB e o trace dos cinco serviços. O ensaio de incidente confirmou o disparo da regra, o rollout do serviço de autenticação e o reteste HTTP 200.
 
-Leia [runbook, dependencias e evidencias pendentes](docs/phase4-runbook.md).
-Charts e Applications: `observability/`. Instrumentacao: cinco servicos.
-Webhook e testes: `self-healing/`. Base Terraform: `terraform/`.
-
-Os documentos gate8 e custos da Fase 3 sao registros historicos.
+A configuração de observabilidade está em `observability/`, a automação em `self-healing/` e a base Terraform em `terraform/`. Consulte o [runbook](docs/phase4-runbook.md) para implantação, validação e recuperação.
